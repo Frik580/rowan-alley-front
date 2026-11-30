@@ -1,38 +1,17 @@
 import "./About.css";
 
 function About({ card }) {
+  const properties = [
+    ["Годы жизни", card.years], ["Место рождения", card.birthPlace],
+    ["Место службы", card.dutyStation], ["Место захоронения", card.burialPlace],
+    ["Воинское звание", card.rank],
+  ].filter(([, value]) => value);
+  const facts = (card.facts || []).filter(Boolean);
   return (
     <section className="about">
-      {card.burialPlace !== "Сочи" && (
-        <>
-          <p className="about__text">
-            <strong>Годы жизни:</strong> {card.years}
-          </p>
-          <p className="about__text">
-            <strong>Место рождения:</strong> {card.birthPlace}
-          </p>
-          <p className="about__text">
-            <strong>Место службы:</strong> {card.dutyStation}
-          </p>
-          <p className="about__text">
-            <strong>Место захронения:</strong> {card.burialPlace}
-          </p>
-        </>
-      )}
-      {card.facts.map((fact) => (
-        <p key={fact.toString()} className="about__text about__text_paragraph">
-          {fact}
-        </p>
-      ))}
-      {/* <p className="about__text"><strong>Годы жизни:</strong> {card.years}</p>
-      <p className="about__text"><strong>Место рождения:</strong> {card.birthPlace}</p>
-      <p className="about__text"><strong>Место службы:</strong> {card.dutyStation}</p>
-      <p className="about__text"><strong>Место захронения:</strong> {card.burialPlace}</p>
-      {card.facts.map((fact) => (
-        <p key={fact.toString()} className="about__text about__text_paragraph">
-          {fact}
-        </p>
-      ))} */}
+      {properties.map(([label, value]) => <p key={label} className="about__text"><strong>{label}:</strong> {value}</p>)}
+      {facts.map((fact) => <p key={fact} className="about__text about__text_paragraph">{fact}</p>)}
+      {!properties.length && !facts.length && <p className="about__text">Биография уточняется</p>}
     </section>
   );
 }
