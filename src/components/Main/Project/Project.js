@@ -6,6 +6,7 @@ function Project({
   cardsList,
   count,
   status,
+  onRetry,
   onNextCards,
   onFindCards,
   queryCardsListText,
@@ -17,6 +18,7 @@ function Project({
         cardsList={cardsList}
         count={count}
         status={status}
+        onRetry={onRetry}
         onNextCards={onNextCards}
         onFindCards={onFindCards}
         queryCardsListText={queryCardsListText}

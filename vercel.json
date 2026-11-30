@@ -10,7 +10,12 @@
     }
   },
   "rewrites": [
+    { "source": "/api/cards", "destination": "https://rowan-alley-api.vercel.app/cards" },
+    { "source": "/api/health", "destination": "https://rowan-alley-api.vercel.app/health" },
     { "source": "/cards/:id([^/.]+)", "destination": "/index.html" }
+  ],
+  "routes": [
+    { "src": "/api(?:$|/(?!(?:cards|health)/?$).*)", "status": 404 }
   ],
   "headers": [
     {

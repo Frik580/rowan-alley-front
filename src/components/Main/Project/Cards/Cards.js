@@ -12,7 +12,7 @@ function getLimits(width) {
   return [CARDS_QUANTITY.SMALL, CARDS_QUANTITY_NEXT.MIDDLE_2];
 }
 
-function Cards({ cardsList, count, status, onNextCards, onFindCards, queryCardsListText }) {
+function Cards({ cardsList, count, status, onRetry, onNextCards, onFindCards, queryCardsListText }) {
   const [width, setWidth] = useState(window.innerWidth);
   const [initial, step] = getLimits(width);
   const limit = initial + count * step;
@@ -28,7 +28,12 @@ function Cards({ cardsList, count, status, onNextCards, onFindCards, queryCardsL
         <h2 className="elements__title">ГАЛЕРЕЯ ГЕРОЕВ</h2>
         <SearchForm onFindCards={onFindCards} queryCardsListText={queryCardsListText} />
         {status === "loading" && <p className="elements__message" role="status">Загрузка карточек…</p>}
-        {status === "error" && <p className="elements__message" role="alert">Не удалось загрузить карточки</p>}
+        {status === "error" && (
+          <div className="elements__message">
+            <p role="alert">Не удалось загрузить карточки</p>
+            <button type="button" className="hover-button" onClick={onRetry}>Повторить</button>
+          </div>
+        )}
         {status === "ready" && !cardsList.length && <p className="elements__message">Ничего не найдено</p>}
         <ul className="elements__list">
           {cardsList.slice(0, limit).map((card) => <Card key={card._id} card={card} id={card._id} />)}

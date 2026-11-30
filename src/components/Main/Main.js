@@ -9,6 +9,7 @@ function Main({
   cardsList,
   count,
   status,
+  onRetry,
   onNextCards,
   onFindCards,
   queryCardsListText,
@@ -20,6 +21,7 @@ function Main({
         cardsList={cardsList}
         count={count}
         status={status}
+        onRetry={onRetry}
         onNextCards={onNextCards}
         onFindCards={onFindCards}
         queryCardsListText={queryCardsListText}

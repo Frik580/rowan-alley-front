@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import App from "./App";
 import { getAllCards } from "../../utils/MainApi";
@@ -16,8 +16,10 @@ const hero = {
 };
 
 function open(location = "/") {
-  render(<MemoryRouter initialEntries={[location]}><App /></MemoryRouter>);
+  return render(<MemoryRouter initialEntries={[location]}><App /></MemoryRouter>);
 }
+
+beforeEach(() => getAllCards.mockReset());
 
 test("finds a full name, surname and initials with punctuation and ё", () => {
   expect(matchesHero(hero.name, "пирожков борис григорьевич")).toBe(true);
@@ -46,9 +48,43 @@ test("shows a missing card after loading", async () => {
 });
 
 test("shows an API failure on a direct route", async () => {
-  getAllCards.mockRejectedValue(new Error("network"));
+  getAllCards.mockRejectedValueOnce(new Error("network")).mockResolvedValueOnce([hero]);
   open("/cards/" + hero._id);
   expect(await screen.findByRole("alert")).toHaveTextContent("Не удалось загрузить карточку");
+  expect(screen.queryByText("Карточка не найдена")).not.toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: "Повторить" }));
+  expect(await screen.findByRole("heading", { name: hero.name.toUpperCase() })).toBeInTheDocument();
+  expect(getAllCards).toHaveBeenCalledTimes(2);
+});
+
+test("loads the catalogue again after reopening the page following a network error", async () => {
+  getAllCards.mockRejectedValueOnce(new Error("network")).mockResolvedValueOnce([hero]);
+  const page = open();
+  expect(await screen.findByRole("alert")).toHaveTextContent("Не удалось загрузить карточки");
+  expect(screen.queryByText("Ничего не найдено")).not.toBeInTheDocument();
+  page.unmount();
+  open();
+  expect(await screen.findByText(hero.name)).toBeInTheDocument();
+  expect(getAllCards).toHaveBeenCalledTimes(2);
+});
+
+test("times out a stalled catalogue request and retries only when asked", async () => {
+  jest.useFakeTimers();
+  try {
+    getAllCards.mockImplementationOnce(() => new Promise(() => {})).mockResolvedValueOnce([hero]);
+    open();
+    const [[signal]] = getAllCards.mock.calls;
+    act(() => jest.advanceTimersByTime(15000));
+    expect(signal.aborted).toBe(true);
+    expect(screen.getByRole("alert")).toHaveTextContent("Не удалось загрузить карточки");
+    expect(screen.queryByText("Ничего не найдено")).not.toBeInTheDocument();
+    expect(getAllCards).toHaveBeenCalledTimes(1);
+    fireEvent.click(screen.getByRole("button", { name: "Повторить" }));
+    expect(await screen.findByText(hero.name)).toBeInTheDocument();
+    expect(getAllCards).toHaveBeenCalledTimes(2);
+  } finally {
+    jest.useRealTimers();
+  }
 });
 
 test("searches the gallery and shows a placeholder for a missing photo", async () => {
