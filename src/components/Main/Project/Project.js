@@ -1,13 +1,12 @@
 import "./Project.css";
 import AboutProject from "./AboutProject/AboutProject";
 import Cards from "./Cards/Cards";
-import NextCards from "../../NextCards/NextCards";
 
 function Project({
   cardsList,
   count,
-  onOpenNext,
-  isButtonNext,
+  status,
+  onRetry,
   onNextCards,
   onFindCards,
   queryCardsListText,
@@ -18,11 +17,12 @@ function Project({
       <Cards
         cardsList={cardsList}
         count={count}
-        onOpenNext={onOpenNext}
+        status={status}
+        onRetry={onRetry}
+        onNextCards={onNextCards}
         onFindCards={onFindCards}
         queryCardsListText={queryCardsListText}
       />
-      <NextCards onNextCards={onNextCards} isButtonNext={isButtonNext} />
       <div className="project__image_num_1" />
       <div className="project__image_num_2" />
       <div className="project__image_num_3" />

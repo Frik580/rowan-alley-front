@@ -1,27 +1,15 @@
 import "./Video.css";
-import Iframe from "react-iframe";
+
+const source = /^https:\/\/rutube\.ru\/play\/embed\/[a-f0-9]{32}\/?$/;
 
 function Video({ card }) {
+  if (!source.test(card.trailerLink || "")) return null;
   return (
     <section className="video">
-      {card.trailerLink !== "https://ru.ru" && (
-        <div className="video__conteiner">
-          <Iframe
-            url={card.trailerLink}
-            className="video__iframe"
-            title={card.name}
-            // frameBorder="0"
-            // width="100%"
-            // height="100%"
-            // display="block"
-            // position="absolute"
-            // allow="clipboard-write; autoplay"
-            // webkitAllowFullScreen
-            // mozallowfullscreen
-            // allowfullscreen
-          />
-        </div>
-      )}
+      <div className="video__conteiner">
+        <iframe src={card.trailerLink} className="video__iframe" title={card.name}
+          allow="autoplay; fullscreen; picture-in-picture" allowFullScreen />
+      </div>
     </section>
   );
 }

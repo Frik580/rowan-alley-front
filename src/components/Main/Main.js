@@ -8,12 +8,11 @@ import Location from "./Location/Location";
 function Main({
   cardsList,
   count,
-  onOpenNext,
-  isButtonNext,
+  status,
+  onRetry,
   onNextCards,
   onFindCards,
   queryCardsListText,
-  onRegister,
 }) {
   return (
     <main className="main">
@@ -21,13 +20,13 @@ function Main({
       <Project
         cardsList={cardsList}
         count={count}
-        onOpenNext={onOpenNext}
-        isButtonNext={isButtonNext}
+        status={status}
+        onRetry={onRetry}
         onNextCards={onNextCards}
         onFindCards={onFindCards}
         queryCardsListText={queryCardsListText}
       />
-      <NewsForm onRegister={onRegister}/>
+      <NewsForm />
       <Partners />
       <Location />
     </main>

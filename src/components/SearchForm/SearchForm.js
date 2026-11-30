@@ -1,57 +1,19 @@
+import { useState } from "react";
 import "./SearchForm.css";
-import React, { useEffect } from "react";
-import { useFormAndValidation } from "../../hooks/useFormAndValidation";
 
-function SearchForm({ onFindCards, queryCardsListText, isErrors }) {
-  const { values, handleChange, errors, isValid, setValues, resetForm } =
-    useFormAndValidation();
-
-    useEffect(() => {
-      resetForm();
-    }, [resetForm]);
-  
-    useEffect(() => {
-      queryCardsListText
-        ? setValues({ name: queryCardsListText })
-        : setValues({ name: "" });
-    }, [queryCardsListText, setValues]);
-
-  // useEffect(() => {
-  //   errors.name ? isErrors(true) : isErrors(false)
-  // }, [errors]);
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    console.log(values.name);
-    onFindCards({
-      name: values.name,
-    });
-    resetForm();
-  };
-
+function SearchForm({ onFindCards, queryCardsListText }) {
+  const [name, setName] = useState(queryCardsListText || "");
   return (
     <section className="searchform">
-      <form className="searchform__form" onSubmit={handleSubmit} noValidate>
+      <form className="searchform__form" onSubmit={(event) => {
+        event.preventDefault();
+        onFindCards({ name });
+      }}>
         <fieldset className="searchform__form-conteiner">
-          <input
-            type="text"
-            value={values.name ?? ""}
-            onChange={handleChange}
-            name="name"
-            className="searchform__form-item"
-            minLength="1"
-            maxLength="50"
-            placeholder="Найти Героя"
-            required
-          />
-          <button
-            disabled={!isValid}
-            className={`searchform__form-button ${
-              !isValid && "searchform__form-button_disabled"
-            }`}
-            type="submit"
-            name="button"
-          />
+          <input type="search" value={name} onChange={(event) => setName(event.target.value)}
+            name="name" className="searchform__form-item" maxLength={100}
+            aria-label="Найти Героя" placeholder="Найти Героя" />
+          <button className="searchform__form-button" type="submit" aria-label="Поиск" />
         </fieldset>
       </form>
     </section>

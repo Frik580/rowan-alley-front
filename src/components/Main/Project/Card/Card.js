@@ -1,12 +1,15 @@
-import React, { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { useState } from "react";
+import { Link } from "react-router";
 import "./Card.css";
 
 function Card({ card, id }) {
+  const [broken, setBroken] = useState(null);
   return (
-    <Link to={`cards/${id}`} className="link">
+    <Link to={"/cards/" + id} className="link">
       <li className="element">
-        <img src={card.image} className="element__pic" alt={card.name} />
+        {card.image && broken !== card.image
+          ? <img src={card.image} className="element__pic" alt={card.name} onError={() => setBroken(card.image)} />
+          : <div className="element__pic" aria-label="Фотография отсутствует" />}
         <p className="element__title">{card.name}</p>
       </li>
     </Link>
