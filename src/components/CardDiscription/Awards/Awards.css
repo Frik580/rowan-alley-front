@@ -51,11 +51,50 @@
   width: 100%;
 }
 
-.item:hover .item__description {
+.item:hover .item__description,
+.item:focus-visible .item__description {
   visibility: visible;
   opacity: 1;
   cursor: default;
   transform: scale(120%);
+}
+
+.item:focus-visible {
+  outline: 2px solid rgb(224, 79, 79);
+  outline-offset: 12px;
+  border-radius: 50%;
+}
+
+/* Award or honorary title without a usable picture: the caption is the card. */
+.item_type_text {
+  height: auto;
+  min-height: 100px;
+}
+
+.item__description_static,
+.item:hover .item__description_static {
+  position: static;
+  box-sizing: border-box;
+  min-height: 100px;
+  height: 100%;
+  border: 1px solid rgba(0, 0, 0, 0.25);
+  border-radius: 50px;
+  background: rgba(255, 255, 255, 0.85);
+  color: #000;
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+.item__description_static .item__text {
+  width: auto;
+  flex: 1;
+  margin: 12px 8px;
+  font-size: 11px;
+  line-height: 1.25;
+  overflow-wrap: break-word;
+  hyphens: auto;
 }
 
 .awards__title {
