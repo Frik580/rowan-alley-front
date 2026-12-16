@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { prepareAwards } from "./prepareAwards";
 import "./Awards.css";
 
 export function awardLabel({ name, year }) {
@@ -46,7 +47,7 @@ function Awards({ card }) {
     <section className="awards">
       <h2 className="awards__title">Награды</h2>
       <ul className="awards__list">
-        {card.award.map((award, index) => (
+        {prepareAwards(card.award).map((award, index) => (
           <AwardItem key={(award._id || award.name + index) + (award.description || "")} award={award} />
         ))}
       </ul>
