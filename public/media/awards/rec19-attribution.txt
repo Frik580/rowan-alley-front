@@ -1,0 +1,16 @@
+Орден Кутузова I и II степени, Орден Богдана Хмельницкого III степени
+Н. И. Москалёв, Wikimedia Commons, общественное достояние.
+Источники:
+https://commons.wikimedia.org/wiki/File:Order_of_Mikhail_Kutuzov_1st_class_2nd_type.png
+https://commons.wikimedia.org/wiki/File:Order_of_Mikhail_Kutuzov_2nd_class_2nd_type.png
+https://commons.wikimedia.org/wiki/File:Order_of_Bohdan_Khmelnytsky_3rd_class.png
+Изменения: удалён белый фон (rec19-order-kutuzov-1.png, rec19-order-kutuzov-2.png, rec19-order-khmelnitsky-3.png).
+
+Медаль «Золотая Звезда» Героя Российской Федерации
+RMEATme, Wikimedia Commons, CC0.
+Источник: https://commons.wikimedia.org/wiki/File:Hero_Russia_medal_Gold_Star.svg
+Изменения: растровая версия 960 px, непрозрачная белая полоса ленты, обрезка по краю (rec19-hero-rf-gold-star.png).
+
+Орден Суворова III степени, медали «За оборону Кавказа», «За победу над Германией», «За победу над Японией», Орден «За службу Родине в Вооружённых Силах СССР» III степени
+Из того же набора изображений с прозрачным фоном, что и опубликованные файлы ra-*.png; сохранены без изменений
+(rec19-order-suvorov-3.png, rec19-medal-defence-caucasus.png, rec19-medal-victory-germany.png, rec19-medal-victory-japan.png, rec19-order-service-motherland-3.png).
